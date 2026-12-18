@@ -23,3 +23,6 @@ Leggi anche `AGENTS.md` (regole Expo generali).
 - `*.test.tsx` → progetto Jest "ui" (jest-expo). In Testing Library 14 `render`, `renderRouter`
   e `fireEvent` sono asincroni: vanno sempre attesi con `await`.
 - Non mettere test dentro `src/app/` (ogni file lì diventa una route).
+- In `test/setup-ui.ts` ci sono i mock condivisi: calendario nativo (`DateTimePickerAndroid.open`),
+  archivio allegati in memoria (`test/memoryStorage.ts`) e UUID. Nei test di flusso evitare `waitFor`
+  con callback asincrone: si attende un segnale dell'interfaccia (testo o percorso).

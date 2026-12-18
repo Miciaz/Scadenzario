@@ -48,7 +48,7 @@ export const errorMessageKey = {
   STORAGE_KEY_UNAVAILABLE: 'errors.storageKey',
   NOT_FOUND: 'errors.notFound',
   VALIDATION: 'errors.validation',
-  PERMISSION_DENIED: 'errors.unknown',
-  LIMIT_REACHED: 'errors.unknown',
+  PERMISSION_DENIED: 'errors.permissionDenied',
+  LIMIT_REACHED: 'errors.limitReached',
   UNKNOWN: 'errors.unknown',
 } as const satisfies Record<AppErrorCode, string>;

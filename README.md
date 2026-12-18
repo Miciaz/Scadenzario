@@ -60,16 +60,17 @@ in alternativa `npx expo start --dev-client --tunnel`).
 ```
 src/
 ├─ app/            Route di Expo Router (schermate sottili)
-├─ features/       Schermate e componenti per funzionalità (dashboard, onboarding, settings…)
+├─ features/       Schermate e componenti per funzionalità (dashboard, documents, onboarding, settings)
 ├─ components/     Design system (ui/), navigazione, feedback di errore
 ├─ domain/         Modello e regole pure, senza dipendenze da React Native
 ├─ data/           Database: client SQLCipher, migrazioni, seed, repository
-├─ services/       Avvio, errori, sicurezza (chiave DB), entitlement
+├─ services/       Avvio, documenti e allegati, errori, sicurezza (chiave DB), entitlement
+├─ hooks/          Hook condivisi (es. data di oggi aggiornata)
 ├─ stores/         Stato globale (Zustand)
 ├─ theme/          Token di design, tema chiaro/scuro
 ├─ i18n/           Traduzioni (it di riferimento, en) e formattazione
 └─ config/         Costanti e feature flag
-test/              Utilità di test (SQLite in memoria su node:sqlite)
+test/              Utilità di test (SQLite in memoria su node:sqlite, allegati in memoria, mock nativi)
 ```
 
 ## Note di sicurezza
@@ -78,3 +79,12 @@ test/              Utilità di test (SQLite in memoria su node:sqlite)
 - All'apertura l'app verifica che SQLCipher sia attivo e rifiuta di partire con un archivio non cifrato.
 - `allowBackup=false`: nessuna copia automatica su Google Drive.
 - Permessi Android rimossi esplicitamente: lettura/scrittura memoria e media, microfono, sveglie esatte, overlay.
+- Allegati (foto e PDF) salvati nella memoria interna privata dell'app (`files/attachments`), con nomi casuali:
+  nessun dato dell'utente nel nome del file, nessuna cartella pubblica, esclusi dal backup.
+  La galleria usa il Photo Picker di sistema (nessun permesso sui media); la fotocamera chiede il permesso
+  solo quando si sceglie "Scatta una foto". I dati EXIF (posizione) non vengono letti.
+- I PDF si aprono nel visualizzatore scelto dall'utente, che riceve un accesso temporaneo in sola lettura
+  a quel solo file; le foto si vedono dentro l'app.
+- Eliminando un documento si cancellano definitivamente dati, promemoria e file allegati; all'avvio
+  vengono rimossi eventuali file rimasti orfani (es. app chiusa durante un'eliminazione).
+- Gli allegati non sono ancora cifrati singolarmente (valutazione prevista nel task 6.5).

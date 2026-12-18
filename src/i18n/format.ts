@@ -13,3 +13,13 @@ function localeFor(language: string) {
 export function formatLongDate(date: Date, language: string): string {
   return format(date, 'EEEE d MMMM', { locale: localeFor(language) });
 }
+
+/** "12 mar 2027" / "12 Mar 2027": per elenchi e righe compatte. */
+export function formatShortDate(date: Date, language: string): string {
+  return format(date, 'd MMM yyyy', { locale: localeFor(language) });
+}
+
+/** "12 marzo 2027" / "12 March 2027": per il dettaglio. */
+export function formatFullDate(date: Date, language: string): string {
+  return format(date, 'd MMMM yyyy', { locale: localeFor(language) });
+}

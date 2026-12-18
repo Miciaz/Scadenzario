@@ -125,6 +125,10 @@ function RootNavigator() {
           options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
         />
         <Stack.Screen name="document/[id]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen
+          name="document/edit/[id]"
+          options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+        />
       </Stack.Protected>
 
       <Stack.Protected guard={__DEV__ && onboardingCompleted} redirectTo="onboarding">

@@ -12,10 +12,12 @@ interface Props {
   description?: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** Icona del pulsante (default: "plus", per le azioni di creazione). */
+  actionIcon?: IconName;
   compact?: boolean;
 }
 
-export function EmptyState({ icon, title, description, actionLabel, onAction, compact }: Props) {
+export function EmptyState({ icon, title, description, actionLabel, onAction, actionIcon = 'plus', compact }: Props) {
   const { colors, spacing } = useAppTheme();
   return (
     <View
@@ -49,7 +51,7 @@ export function EmptyState({ icon, title, description, actionLabel, onAction, co
       ) : null}
       {actionLabel && onAction ? (
         <View style={{ marginTop: spacing.sm }}>
-          <Button label={actionLabel} icon="plus" onPress={onAction} haptic />
+          <Button label={actionLabel} icon={actionIcon} onPress={onAction} haptic />
         </View>
       ) : null}
     </View>

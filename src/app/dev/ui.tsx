@@ -19,16 +19,27 @@ import {
   useToast,
 } from '@/components/ui';
 import { SummaryStats } from '@/features/dashboard/SummaryStats';
-import type { UpcomingItem } from '@/features/dashboard/types';
+import type { DocumentListItem, DocumentTypeKey } from '@/domain/models';
 import { UpcomingList } from '@/features/dashboard/UpcomingList';
 import { useAppTheme } from '@/theme';
 
 /** Dati di esempio solo per il catalogo: nessun dato reale. */
-const SAMPLE_ITEMS: UpcomingItem[] = [
-  { id: 's1', title: 'Assicurazione auto', subtitle: 'Veicoli · 3 gen 2027', icon: 'truck', status: 'expiring', statusLabel: 'Tra 16 giorni' },
-  { id: 's2', title: 'Carta d’identità', subtitle: 'Identità personale · 2 dic 2026', icon: 'user', status: 'expired', statusLabel: 'Scaduta' },
-  { id: 's3', title: 'Passaporto', subtitle: 'Identità personale · 14 ago 2031', icon: 'user', status: 'valid', statusLabel: 'Valido' },
-  { id: 's4', title: 'Garanzia lavatrice', subtitle: 'Casa · nessuna scadenza', icon: 'home', status: 'noExpiry', statusLabel: 'Senza scadenza' },
+const SAMPLE_CONTEXT = { today: '2026-12-18', thresholdDays: 30 };
+
+function sample(id: string, title: string, typeKey: DocumentTypeKey, categoryId: string, expiryDate: string | null, extra: Partial<DocumentListItem> = {}): DocumentListItem {
+  return {
+    id, title, typeKey, categoryId, expiryDate,
+    holderId: null, holderName: null, issueDate: null, recurrence: null, notes: null,
+    createdAt: '', updatedAt: '', reminderOffsets: [], attachmentCount: 0,
+    ...extra,
+  };
+}
+
+const SAMPLE_ITEMS: DocumentListItem[] = [
+  sample('s1', 'Assicurazione auto', 'car_insurance', 'cat_vehicles', '2027-01-03', { attachmentCount: 2 }),
+  sample('s2', 'Carta d’identità', 'id_card', 'cat_identity', '2026-12-02', { holderName: 'Marco' }),
+  sample('s3', 'Passaporto con un titolo molto lungo per verificare l’andata a capo', 'passport', 'cat_identity', '2031-08-14'),
+  sample('s4', 'Garanzia lavatrice', 'warranty', 'cat_home', null),
 ];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -106,13 +117,13 @@ export default function DevCatalogScreen() {
         </Section>
 
         <Section title="Riepilogo">
-          <SummaryStats expired={1} expiring={2} total={12} />
-          <SummaryStats expired={0} expiring={0} total={0} loading />
+          <SummaryStats expired={1} expiring={2} total={12} thresholdDays={30} />
+          <SummaryStats expired={0} expiring={0} total={0} thresholdDays={30} loading />
         </Section>
 
         <Section title="Lista scadenze">
-          <UpcomingList items={SAMPLE_ITEMS} />
-          <UpcomingList items={[]} loading />
+          <UpcomingList items={SAMPLE_ITEMS} context={SAMPLE_CONTEXT} />
+          <UpcomingList items={[]} context={SAMPLE_CONTEXT} loading />
         </Section>
 
         <Section title="Righe e scheletri">

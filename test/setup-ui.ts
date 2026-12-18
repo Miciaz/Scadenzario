@@ -10,3 +10,21 @@ jest.mock('expo-font', () => ({
   ...jest.requireActual('expo-font'),
   useFonts: () => [true, null],
 }));
+
+// Calendario nativo di Android: i test decidono la data "scelta" tramite DateTimePickerAndroid.open.
+jest.mock('@react-native-community/datetimepicker', () => ({
+  __esModule: true,
+  default: () => null,
+  DateTimePickerAndroid: { open: jest.fn(), dismiss: jest.fn() },
+}));
+
+// Allegati: archivio in memoria al posto del file system del dispositivo.
+jest.mock('@/services/attachments/expoAttachmentStorage', () => ({
+  expoAttachmentStorage: jest.requireActual('./memoryStorage').createMemoryStorage(),
+}));
+
+// Il mock nativo di expo-crypto non genera UUID: si usa quello di Node.
+jest.mock('expo-crypto', () => ({
+  ...jest.requireActual('expo-crypto'),
+  randomUUID: () => jest.requireActual('node:crypto').randomUUID(),
+}));

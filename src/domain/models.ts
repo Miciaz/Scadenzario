@@ -96,3 +96,16 @@ export interface Holder {
 
 /** Stato calcolato, mai salvato. */
 export type DocumentStatus = 'expired' | 'expiring' | 'valid' | 'noExpiry';
+
+/** Documento con i dati collegati che servono a elenchi, ricerca e riepiloghi. */
+export interface DocumentListItem extends DocumentRecord {
+  holderName: string | null;
+  /** Giorni prima della scadenza, in ordine decrescente. */
+  reminderOffsets: number[];
+  attachmentCount: number;
+}
+
+/** Documento completo, per il dettaglio e la modifica. */
+export interface DocumentDetails extends DocumentListItem {
+  attachments: Attachment[];
+}

@@ -1,12 +1,22 @@
+import { useMemo } from 'react';
+
+import { countByStatus, upcomingDocuments, type QueryContext } from '@/domain/documentQuery';
+import { useQueryContext } from '@/features/documents/useDocumentContext';
+import { useDocumentsStore } from '@/stores/documentsStore';
+
 import type { DashboardSummary } from './types';
 
-const EMPTY: DashboardSummary = { expired: 0, expiring: 0, total: 0, upcoming: [] };
+/** Numero massimo di scadenze mostrate in Home: il resto è nella sezione Documenti. */
+export const UPCOMING_LIMIT = 5;
 
-/**
- * Dati della dashboard.
- * Fase 2: archivio documenti non ancora disponibile, restituisce un riepilogo vuoto.
- * Fase 3 (task 3.9): verrà collegato allo store dei documenti.
- */
-export function useDashboardSummary(): { loading: boolean; summary: DashboardSummary } {
-  return { loading: false, summary: EMPTY };
+export function useDashboardSummary(): { loading: boolean; summary: DashboardSummary; context: QueryContext } {
+  const items = useDocumentsStore((s) => s.items);
+  const loaded = useDocumentsStore((s) => s.loaded);
+  const context = useQueryContext();
+
+  const summary = useMemo(
+    () => ({ ...countByStatus(items, context), upcoming: upcomingDocuments(items, context, { limit: UPCOMING_LIMIT }) }),
+    [items, context],
+  );
+  return { loading: !loaded, summary, context };
 }

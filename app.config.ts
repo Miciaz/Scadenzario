@@ -81,6 +81,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-localization',
     'expo-font',
     [
+      'expo-image-picker',
+      {
+        // Galleria tramite Photo Picker di sistema: nessun permesso sui media.
+        // Fotocamera: permesso chiesto solo quando l'utente sceglie "Scatta una foto".
+        cameraPermission: 'Scadenzario usa la fotocamera per fotografare i tuoi documenti.',
+        photosPermission: 'Scadenzario accede alle foto che scegli di allegare ai tuoi documenti.',
+        microphonePermission: false,
+      },
+    ],
+    [
       'expo-splash-screen',
       {
         image: './assets/splash-icon.png',

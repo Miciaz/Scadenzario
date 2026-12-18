@@ -13,14 +13,11 @@ import { SummaryStats } from './SummaryStats';
 import { UpcomingList } from './UpcomingList';
 import { useDashboardSummary } from './useDashboardSummary';
 
-/** Numero massimo di scadenze mostrate in Home: il resto è nella sezione Documenti. */
-export const UPCOMING_LIMIT = 5;
-
 export function DashboardScreen() {
   const { t, i18n } = useTranslation();
   const { spacing } = useAppTheme();
   const displayName = useSetting('displayName');
-  const { loading, summary } = useDashboardSummary();
+  const { loading, summary, context } = useDashboardSummary();
 
   const now = useMemo(() => new Date(), []);
   const greeting = t(`greeting.${greetingKeyFor(now)}`);
@@ -36,7 +33,13 @@ export function DashboardScreen() {
             expired={summary.expired}
             expiring={summary.expiring}
             total={summary.total}
+            thresholdDays={context.thresholdDays}
             loading={loading}
+            onSelect={
+              hasDocuments
+                ? (status) => router.navigate({ pathname: '/documents', params: { status } })
+                : undefined
+            }
           />
         </View>
 
@@ -46,7 +49,7 @@ export function DashboardScreen() {
             actionLabel={hasDocuments ? t('home.seeAll') : undefined}
             onAction={hasDocuments ? () => router.navigate('/documents') : undefined}
           />
-          <UpcomingList items={summary.upcoming.slice(0, UPCOMING_LIMIT)} loading={loading} />
+          <UpcomingList items={summary.upcoming} context={context} loading={loading} hasDocuments={hasDocuments} />
         </View>
       </View>
     </Screen>
